@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b24">
+  <meta name="description" content="Праздничная новогодняя и рождественская викторина из 13 вопросов.">
+  <title>Новогодняя и рождественская викторина</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="На главную">
+        <span class="brand-mark">✦</span>
+        <span>Зимняя магия</span>
+      </a>
+
+      <button class="sound-toggle" id="soundToggle"
+        type="button" aria-pressed="true">
+        <span id="soundIcon">♫</span>
+        <span id="soundText">Звук включён</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- Стартовый экран -->
+      <section class="screen start-screen active"
+        id="startScreen" aria-labelledby="mainTitle">
+
+        <div class="garland" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="hero-ornament" aria-hidden="true">
+          <span class="ornament ornament-one"></span>
+          <span class="ornament ornament-two"></span>
+          <span class="ornament ornament-three"></span>
+          <span class="sparkle sparkle-one">✧</span>
+          <span class="sparkle sparkle-two">✦</span>
+          <span class="sparkle sparkle-three">✧</span>
+        </div>
+
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          Праздничное настроение начинается здесь
+          <span class="eyebrow-line"></span>
+        </p>
+
+        <h1 id="mainTitle">
+          Новогодняя и<br>
+          <em>рождественская</em><br>
+          викторина
+        </h1>
+
+        <p class="intro">
+          Проверьте свои знания о зимних праздниках
+          и новогодних традициях!
+        </p>
+
+        <div class="start-meta">
+          <span class="meta-icon">❄</span>
+          <strong>13 вопросов</strong>
+          <span class="meta-divider"></span>
+          <span>4 варианта ответа</span>
+        </div>
+
+        <button class="primary-button" id="startButton" type="button">
+          Начать викторину <span>→</span>
+        </button>
+
+        <p class="small-note">
+          Соберите все праздничные знания воедино
+        </p>
+      </section>
+
+      <!-- Экран вопросов -->
+      <section class="screen quiz-screen" id="quizScreen"
+        aria-labelledby="questionText" hidden>
+
+        <div class="quiz-topline">
+          <span class="question-counter" id="questionCounter">
+            Вопрос 1 из 13
+          </span>
+
+          <span class="score-pill">
+            <span>✦</span>
+            Верных ответов: <b id="scoreCount">0</b>
+          </span>
+        </div>
+
+        <div class="progress-track"
+          id="progressTrack"
+          role="progressbar"
+          aria-label="Прогресс викторины"
+          aria-valuemin="0"
+          aria-valuemax="13"
+          aria-valuenow="0">
+
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <article class="question-card" id="questionCard">
+          <div class="question-decoration" aria-hidden="true">❄</div>
+
+          <p class="question-kicker" id="questionKicker">
+            ЗИМНИЕ ТРАДИЦИИ
+          </p>
+
+          <h2 id="questionText"></h2>
+
+          <form id="answerForm">
+            <fieldset class="answers" id="answers">
+              <legend class="visually-hidden">
+                Выберите один вариант ответа
+              </legend>
+            </fieldset>
+
+            <div class="feedback" id="feedback"
+              role="status" aria-live="polite" hidden>
+            </div>
+
+            <div class="question-actions">
+              <button class="primary-button answer-button"
+                id="answerButton" type="submit" disabled>
+                Ответить <span>→</span>
+              </button>
+
+              <button class="primary-button next-button"
+                id="nextButton" type="button" hidden>
+                Следующий вопрос <span>→</span>
+              </button>
+            </div>
+          </form>
+        </article>
+
+        <p class="quiz-footnote">
+          Не спешите — пусть праздничная магия поможет вспомнить ✨
+        </p>
+      </section>
+
+      <!-- Итоговый экран -->
+      <section class="screen result-screen" id="resultScreen"
+        aria-labelledby="resultTitle" hidden>
+
+        <div class="result-emblem" aria-hidden="true">✦</div>
+
+        <p class="eyebrow">
+          Праздничное путешествие завершено
+        </p>
+
+        <h2 id="resultTitle">Ваш результат</h2>
+
+        <p class="result-message" id="resultMessage"></p>
+
+        <div class="result-score">
+          <div class="score-ring" id="scoreRing">
+            <div>
+              <strong id="percentValue">0%</strong>
+              <span>ваш результат</span>
+            </div>
+          </div>
+
+          <div class="result-breakdown">
+            <div class="result-stat correct-stat">
+              <span class="stat-symbol">✓</span>
+              <div>
+                <strong id="correctTotal">0</strong>
+                <small>Правильных</small>
+              </div>
+            </div>
+
+            <div class="result-stat wrong-stat">
+              <span class="stat-symbol">×</span>
+              <div>
+                <strong id="wrongTotal">0</strong>
+                <small>Неправильных</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="primary-button restart-button"
+          id="restartButton" type="button">
+          Пройти ещё раз <span>↻</span>
+        </button>
+
+        <p class="small-note">
+          Вопросы и варианты ответов будут перемешаны
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>С теплом и праздничным настроением</span>
+      <span class="footer-star">✧</span>
+      <span>© Зимняя магия</span>
+    </footer>
+  </div>
+</body>
+</html>
