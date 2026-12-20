@@ -1,0 +1,1024 @@
+
+
+/* =========================================
+   НОВОГОДНЯЯ И РОЖДЕСТВЕНСКАЯ ВИКТОРИНА
+   Основные цвета и настройки
+========================================= */
+
+:root {
+  color-scheme: dark;
+  --forest: #102b24;
+  --forest-light: #183c31;
+  --wine: #762f3c;
+  --gold: #d9b66f;
+  --gold-bright: #f0d99b;
+  --cream: #fffaf0;
+  --muted: #c7c9bd;
+  --green: #2f8059;
+  --red: #a84550;
+
+  font-family: "DM Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--forest);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--cream);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #28513d 0%,
+      #17382e 35%,
+      #0c211d 100%
+    );
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 40px, 980px);
+  min-height: 100vh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   ШАПКА
+========================================= */
+
+.topbar {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff19;
+}
+
+.brand {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  color: var(--gold);
+  font-size: 24px;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #e8e4d7;
+  background: #ffffff0b;
+  border: 1px solid #ffffff25;
+  border-radius: 30px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: .2s ease;
+}
+
+.sound-toggle:hover {
+  border-color: var(--gold);
+  background: #ffffff14;
+}
+
+.sound-toggle span:first-child {
+  color: var(--gold-bright);
+  font-size: 17px;
+}
+
+/* =========================================
+   ОБЩАЯ РАЗМЕТКА
+========================================= */
+
+main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 42px 0 55px;
+}
+
+.screen {
+  width: 100%;
+  animation: appear .55s ease both;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+/* =========================================
+   СТАРТОВЫЙ ЭКРАН
+========================================= */
+
+.start-screen {
+  max-width: 760px;
+  text-align: center;
+  position: relative;
+  padding: 28px 0 20px;
+}
+
+/* Гирлянда */
+
+.garland {
+  position: absolute;
+  top: -25px;
+  left: 8%;
+  right: 8%;
+  height: 36px;
+  border-top: 1px solid #d9b66f75;
+  border-radius: 50%;
+  display: flex;
+  justify-content: space-around;
+}
+
+.garland span {
+  width: 9px;
+  height: 13px;
+  margin-top: -3px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--gold);
+  box-shadow: 0 0 13px #f4d28a99;
+  animation: twinkle 2s infinite alternate;
+}
+
+.garland span:nth-child(2n) {
+  background: #a84a55;
+  animation-delay: .5s;
+}
+
+.garland span:nth-child(3n) {
+  background: #e8e1c9;
+  animation-delay: 1s;
+}
+
+/* Ёлочные украшения */
+
+.hero-ornament {
+  height: 95px;
+  position: relative;
+  width: 210px;
+  margin: 0 auto 18px;
+}
+
+.ornament {
+  position: absolute;
+  display: block;
+  border: 1px solid #f1d99a;
+  border-radius: 50%;
+  box-shadow:
+    inset -9px -10px 20px #0003,
+    0 8px 20px #0003;
+}
+
+.ornament::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 8px;
+  border: 1px solid var(--gold);
+  border-bottom: 0;
+  top: -8px;
+  left: calc(50% - 6px);
+  border-radius: 4px 4px 0 0;
+}
+
+.ornament-one {
+  width: 49px;
+  height: 49px;
+  left: 22px;
+  top: 28px;
+  background: radial-gradient(circle at 30% 25%, #c66c6d, #742c3c 68%);
+}
+
+.ornament-two {
+  width: 68px;
+  height: 68px;
+  left: 72px;
+  top: 5px;
+  background: radial-gradient(circle at 30% 25%, #f5df9e, #b88d45 72%);
+}
+
+.ornament-three {
+  width: 43px;
+  height: 43px;
+  right: 18px;
+  top: 36px;
+  background: radial-gradient(circle at 30% 25%, #4c9a70, #174b39 70%);
+}
+
+.sparkle {
+  position: absolute;
+  color: var(--gold-bright);
+  animation: twinkle 2s infinite alternate;
+}
+
+.sparkle-one {
+  left: 0;
+  top: 5px;
+  font-size: 20px;
+}
+
+.sparkle-two {
+  right: 0;
+  top: 0;
+  font-size: 17px;
+}
+
+.sparkle-three {
+  right: 42px;
+  bottom: -5px;
+  font-size: 14px;
+}
+
+/* Заголовки и тексты */
+
+.eyebrow {
+  color: var(--gold-bright);
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 0 0 22px;
+}
+
+.eyebrow-line {
+  width: 28px;
+  height: 1px;
+  background: #d9b66f88;
+}
+
+h1,
+h2 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1.07;
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+
+h1 em {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.intro {
+  max-width: 500px;
+  margin: 22px auto 23px;
+  color: #d8ded5;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.start-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #e4e3d7;
+  font-size: 12px;
+  margin-bottom: 28px;
+}
+
+.meta-icon {
+  color: var(--gold-bright);
+  font-size: 18px;
+}
+
+.meta-divider {
+  height: 14px;
+  width: 1px;
+  background: #ffffff40;
+}
+
+/* =========================================
+   КНОПКИ
+========================================= */
+
+.primary-button {
+  border: 1px solid #f4dca0;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #e8cb89, #c59c55);
+  color: #183127;
+  padding: 15px 25px;
+  min-width: 205px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow:
+    0 7px 22px #0003,
+    inset 0 1px #fff8;
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    filter .2s ease;
+}
+
+.primary-button span {
+  margin-left: 12px;
+  font-size: 18px;
+  vertical-align: -1px;
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 11px 26px #0004,
+    inset 0 1px #fff8;
+  filter: brightness(1.05);
+}
+
+.primary-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.primary-button:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.small-note {
+  color: #9eafa3;
+  font-size: 11px;
+  letter-spacing: .04em;
+  margin-top: 17px;
+}
+
+/* =========================================
+   ЭКРАН ВИКТОРИНЫ
+========================================= */
+
+.quiz-screen {
+  max-width: 700px;
+}
+
+.quiz-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.question-counter {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18px;
+  color: var(--gold-bright);
+}
+
+.score-pill {
+  color: #d9e2d9;
+  font-size: 12px;
+  background: #ffffff0c;
+  border: 1px solid #ffffff20;
+  padding: 8px 12px;
+  border-radius: 30px;
+}
+
+.score-pill span {
+  color: var(--gold);
+  margin-right: 5px;
+}
+
+.score-pill b {
+  color: #fff;
+  margin-left: 3px;
+}
+
+/* Полоса прогресса */
+
+.progress-track {
+  height: 4px;
+  background: #ffffff20;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 23px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #b58b48, #f1d99c);
+  border-radius: inherit;
+  transition: width .45s ease;
+}
+
+/* Карточка вопроса */
+
+.question-card {
+  position: relative;
+  padding: clamp(25px, 5vw, 43px);
+  background: linear-gradient(145deg, #fdf9ed, #eee8d7);
+  color: #23392d;
+  border-radius: 9px;
+  box-shadow: 0 20px 55px #0003;
+  overflow: hidden;
+}
+
+.question-card::before,
+.question-card::after {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border: 1px solid #b89a5c25;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.question-card::before {
+  top: -110px;
+  right: -75px;
+}
+
+.question-card::after {
+  bottom: -125px;
+  left: -90px;
+}
+
+.question-decoration {
+  position: absolute;
+  right: 34px;
+  top: 25px;
+  color: #c6a45e;
+  opacity: .65;
+  font-size: 27px;
+}
+
+.question-kicker {
+  color: #96743e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  margin: 0 0 13px;
+}
+
+.question-card h2 {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  font-size: clamp(23px, 4vw, 33px);
+  line-height: 1.25;
+  margin: 0 0 27px;
+}
+
+/* Варианты ответа */
+
+.answers {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.answer-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 61px;
+  border: 1px solid #d8d1bd;
+  background: #fffdf7;
+  border-radius: 5px;
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: left;
+  color: #354638;
+  transition:
+    border-color .2s,
+    background .2s,
+    transform .2s;
+}
+
+.answer-option:hover:not(.locked) {
+  border-color: #b18c4c;
+  background: #fff9e9;
+  transform: translateY(-1px);
+}
+
+.answer-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option-letter {
+  flex: 0 0 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d5c9aa;
+  border-radius: 50%;
+  color: #92733d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.option-text {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* Выбранный вариант */
+
+.answer-option.selected {
+  border-color: #9a7940;
+  background: #f7efd9;
+  box-shadow: inset 0 0 0 1px #9a794055;
+}
+
+.answer-option.selected .option-letter {
+  color: #fff;
+  background: #8d713e;
+  border-color: #8d713e;
+}
+
+/* Правильный ответ */
+
+.answer-option.correct {
+  border-color: #3d9168;
+  background: #e1f1e6;
+  color: #20583c;
+}
+
+.answer-option.correct .option-letter {
+  color: #fff;
+  background: #32835a;
+  border-color: #32835a;
+}
+
+/* Неправильный выбранный ответ */
+
+.answer-option.incorrect {
+  border-color: #bd5b62;
+  background: #f8e4e3;
+  color: #80343c;
+}
+
+.answer-option.incorrect .option-letter {
+  color: #fff;
+  background: #a84550;
+  border-color: #a84550;
+}
+
+.answer-option.locked {
+  cursor: default;
+}
+
+/* Сообщение после ответа */
+
+.feedback {
+  position: relative;
+  z-index: 1;
+  margin-top: 17px;
+  padding: 12px 14px;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.feedback.good {
+  color: #20583c;
+  background: #dcefe2;
+  border-left: 3px solid #32835a;
+}
+
+.feedback.bad {
+  color: #78343a;
+  background: #f5e1df;
+  border-left: 3px solid #a84550;
+}
+
+/* Кнопки вопроса */
+
+.question-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+.question-actions .primary-button {
+  min-width: 165px;
+  padding: 13px 20px;
+}
+
+.next-button {
+  background: linear-gradient(135deg, #173e31, #24533e);
+  border-color: #bca064;
+  color: #fff8e9;
+}
+
+.quiz-footnote {
+  color: #9eafa3;
+  text-align: center;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+/* =========================================
+   ЭКРАН РЕЗУЛЬТАТОВ
+========================================= */
+
+.result-screen {
+  max-width: 650px;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.result-emblem {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  border: 1px solid #d9b66f;
+  border-radius: 50%;
+  color: var(--gold-bright);
+  font-size: 35px;
+  box-shadow:
+    0 0 35px #d9b66f22,
+    inset 0 0 20px #d9b66f10;
+}
+
+.result-screen h2 {
+  font-size: clamp(36px, 6vw, 54px);
+  margin: 0 0 10px;
+}
+
+.result-message {
+  color: #d5ded4;
+  font-size: 15px;
+  margin: 0 auto 28px;
+  max-width: 450px;
+  line-height: 1.6;
+}
+
+.result-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 45px;
+  margin: 0 auto 30px;
+}
+
+/* Круговой индикатор результата */
+
+.score-ring {
+  width: 164px;
+  height: 164px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(
+    var(--gold) var(--score, 0%),
+    #ffffff20 0
+  );
+  position: relative;
+}
+
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  background: #16382d;
+  border-radius: 50%;
+}
+
+.score-ring > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.score-ring strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 38px;
+  color: var(--gold-bright);
+}
+
+.score-ring span {
+  font-size: 9px;
+  color: #c1cfc2;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+/* Статистика */
+
+.result-breakdown {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+}
+
+.result-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-symbol {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.correct-stat .stat-symbol {
+  color: #b8ebca;
+  background: #2e7752;
+}
+
+.wrong-stat .stat-symbol {
+  color: #ffd1d1;
+  background: #843e47;
+}
+
+.result-stat div {
+  display: grid;
+  gap: 1px;
+}
+
+.result-stat strong {
+  font-size: 22px;
+}
+
+.result-stat small {
+  color: #b5c3b6;
+  font-size: 11px;
+}
+
+.restart-button {
+  min-width: 220px;
+}
+
+/* =========================================
+   ПОДВАЛ
+========================================= */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: #8da296;
+  font-size: 10px;
+  letter-spacing: .07em;
+  padding: 20px 0 25px;
+  border-top: 1px solid #ffffff14;
+}
+
+.footer-star {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+/* =========================================
+   ПАДАЮЩИЙ СНЕГ
+========================================= */
+
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -15px;
+  color: #fff;
+  opacity: .5;
+  animation: snowfall linear infinite;
+  text-shadow: 0 0 7px #fff8;
+}
+
+/* =========================================
+   СЛУЖЕБНЫЕ СТИЛИ
+========================================= */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================
+   АНИМАЦИИ
+========================================= */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate3d(35px, 110vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: .55;
+    filter: brightness(.8);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1.4);
+  }
+}
+
+/* =========================================
+   АДАПТАЦИЯ ДЛЯ СМАРТФОНОВ
+========================================= */
+
+@media (max-width: 600px) {
+  .page-shell {
+    width: min(100% - 30px, 980px);
+  }
+
+  .topbar {
+    height: 68px;
+  }
+
+  .brand {
+    font-size: 10px;
+    letter-spacing: .1em;
+  }
+
+  .sound-toggle {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  main {
+    padding: 38px 0;
+  }
+
+  .start-screen {
+    padding-top: 35px;
+  }
+
+  .garland {
+    left: 2%;
+    right: 2%;
+  }
+
+  .hero-ornament {
+    transform: scale(.85);
+    margin-bottom: 8px;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: .13em;
+    gap: 8px;
+  }
+
+  .eyebrow-line {
+    width: 16px;
+  }
+
+  .intro {
+    font-size: 13px;
+    max-width: 340px;
+  }
+
+  .start-meta {
+    font-size: 11px;
+  }
+
+  .quiz-topline {
+    align-items: flex-start;
+  }
+
+  .question-counter {
+    font-size: 16px;
+  }
+
+  .score-pill {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+
+  .question-card {
+    padding: 25px 19px;
+  }
+
+  .question-decoration {
+    right: 19px;
+    top: 19px;
+  }
+
+  .answers {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .answer-option {
+    min-height: 54px;
+  }
+
+  .option-text {
+    font-size: 12px;
+  }
+
+  .question-card h2 {
+    padding-right: 12px;
+    margin-bottom: 22px;
+  }
+
+  .question-actions {
+    justify-content: stretch;
+  }
+
+  .question-actions .primary-button {
+    width: 100%;
+  }
+
+  .result-score {
+    gap: 22px;
+  }
+
+  .score-ring {
+    width: 135px;
+    height: 135px;
+  }
+
+  .score-ring strong {
+    font-size: 32px;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 9px;
+  }
+}
+
+/* Уважение системной настройки уменьшения анимации */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
